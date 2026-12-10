@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Regularity means that for every $x\\in S$ there is a $y\\in S$ such that $xyx=x$.",
+      "id": "regularity",
+      "lean_fragment": "∀ x : S, ∃ y : S, x * y * x = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A semigroup is orthodox if it is regular and its idempotents are closed under multiplication.",
+      "id": "idempotent-closure",
+      "lean_fragment": "∀ e f : S, e * e = e → f * f = f → (e * f) * (e * f) = e * f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose its elements can be listed as $c_1,\\ldots,c_n$, each exactly once,",
+      "id": "exhaustive-ordering",
+      "lean_fragment": "∃ (c : S) (l : List S), (c :: l).Nodup ∧ (∀ x : S, x ∈ c :: l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "so that $p=c_1\\cdots c_n$ is idempotent, meaning $p^2=p$.",
+      "id": "idempotent-product",
+      "lean_fragment": "(l.foldl (· * ·) c) * (l.foldl (· * ·) c) = l.foldl (· * ·) c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete mapping is a bijection $\\alpha\\colon S\\to S$ for which $x\\mapsto x\\alpha(x)$ is also a bijection.",
+      "id": "complete-mapping",
+      "lean_fragment": "Function.Bijective α ∧ Function.Bijective (fun x => x * α x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S$ be a finite orthodox semigroup. Suppose its elements can be listed as $c_1,\\ldots,c_n$, each exactly once, so that $p=c_1\\cdots c_n$ is idempotent, meaning $p^2=p$. Must $S$ admit a complete mapping?",
+      "id": "universal-implication",
+      "lean_fragment": "∀ (S : Type) [Semigroup S], AraujoProblem15_5.Orthodox S →\n    AraujoProblem15_5.IdempotentOrdering S →\n    ∃ α : S → S, AraujoProblem15_5.CompleteMapping α",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3e753b33b7a2384873a34fbd57e8d86673a3a63f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the question as a universal implication, using one nonempty exhaustive list to express the ordering hypothesis and two bijectivity conditions to express the conclusion.",
+      "credit": "João Araújo, Wolfram Bentz, Peter J. Cameron, Kevin Hendrey, and Michael Kinyon posed Problem 15.5 on page 60. Their Theorem 8.2(a),(c) on page 37 implies a three-element counterexample with zero. TrureTuring supplies a separate five-element formal refutation.",
+      "motivation": "Problem 15.5 asks whether the idempotent-product ordering supplied by Theorem 14.3 is also sufficient for a complete mapping in a finite orthodox semigroup, extending the Hall–Paige question for groups.",
+      "statement": "Let $S$ be a finite orthodox semigroup. Suppose its elements can be listed as $c_1,\\ldots,c_n$, each exactly once, so that $p=c_1\\cdots c_n$ is idempotent, meaning $p^2=p$. Must $S$ admit a complete mapping?",
+      "title": "Araújo et al., Problem 15.5 on complete mappings of orthodox semigroups"
+    },
+    "zh": {
+      "contribution": "Lean 将原题写成关于正统半群的全称蕴含，用非空、无重复且遍历载体的列表表达排序假设，用两个双射条件表达完全映射的存在性。",
+      "credit": "João Araújo、Wolfram Bentz、Peter J. Cameron、Kevin Hendrey 与 Michael Kinyon 在第 60 页提出问题 15.5。同一论文第 37 页的定理 8.2(a)、(c) 蕴含一个含零元的三元反例。TrureTuring 给出另一个五元反例的形式化否证。",
+      "motivation": "问题 15.5 考察定理 14.3 给出的幂等积排列在有限正统半群中是否也足以推出完全映射，从而检验有限群 Hall–Paige 刻画的这一推广。",
+      "statement": "设 $S$ 是有限正统半群。假设可将 $S$ 的全体元素排成 $c_1,\\ldots,c_n$，每个元素恰出现一次，使得乘积 $p=c_1\\cdots c_n$ 为幂等元，即 $p^2=p$。那么 $S$ 是否必有完全映射？",
+      "title": "Araújo 等人的问题 15.5（正统半群的完全映射）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083751-7022-araujo-15-5-orthodox-semigroup-complete-mapping",
+  "review_scope": {
+    "boundary_cases": "The head makes the list nonempty. With no tail the product is its only term. An absorbing zero may occur and its product is idempotent. No identity is needed to form the fold.",
+    "correspondence": {
+      "conclusion": "The existential α is a self-map of the same carrier with both α and x ↦ x·α(x) bijective.",
+      "correspondence": "Associativity identifies the printed ordered product with the fold. The exhaustive list supplies finite nonempty support and represents precisely the ordering in the question.",
+      "definitions": "Regularity is in §2 on page 6, orthodoxy in §14 on page 59, and the two bijections of a complete mapping in the abstract on page 1.",
+      "hypotheses": "The list c :: l is nonempty and enumerates the carrier exactly once. Its left fold is idempotent. Orthodox combines elementwise regularity with multiplicative closure of idempotents.",
+      "reviewer": "site-review-dOwwyyCe_SsFJMqn3DMbN5Vc0-ZRRB74mVNI0JB9cvY",
+      "scope": "The question is the converse direction described after Theorem 14.3. The authors’ Theorem 8.2(a),(c) implies a counterexample with zero, and the registered TrureTuring result refutes the same universal claim.",
+      "source_statement": "Problem 15.5, §15, printed page 60 of arXiv:2608.25092v1 asks whether an orthodox semigroup with an idempotent product in some ordering of all its elements must have a complete mapping."
+    },
+    "dependencies": "The target uses Mathlib.Data.Fintype.Pi, the Semigroup instance, lists and Function.Bijective. The separate proof candidate imports the fixed TrureTuring certificate whose claim unfolds to the target.",
+    "domains": "The quantification ranges over semigroup structures on carriers S : Type. All elements, list entries, products and map values are in S. Any finite semigroup can be represented on a finite carrier in Type by transporting multiplication along an enumeration.",
+    "nonvacuity": "The singleton semigroup realizes both premises and admits the identity as a complete mapping. The three-element endomorphism monoid from Theorem 8.2 realizes both premises and fails the conclusion.",
+    "preparer": "site-publication-3e753b33b7a2384873a34fbd57e8d86673a3a63f",
+    "reviewer": "site-review-dOwwyyCe_SsFJMqn3DMbN5Vc0-ZRRB74mVNI0JB9cvY",
+    "source_sha256": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274",
+    "target_digest": "6ca03ebc34b5e4d6c6f4faf07c089f7a69f1630f3e88330d965be122b92a42f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "João Araújo",
+      "Wolfram Bentz",
+      "Peter J. Cameron",
+      "Kevin Hendrey",
+      "Michael Kinyon"
+    ],
+    "locator": "arXiv:2608.25092v1, §15, Problem 15.5, printed p. 60, immediately after the paragraph on the converse of Theorem 14.3. The written answer follows from Theorem 8.2(a),(c), printed p. 37.",
+    "path": "README.md",
+    "prior_credit": "Araújo, Bentz, Cameron, Hendrey, and Kinyon posed Problem 15.5 and proved Theorem 8.2 in the same preprint. Theorem 8.2(a),(c) on p. 37 implies that the full endomorphism monoid of a one-dimensional vector space over the field with three elements has no complete mapping. This monoid consists of the three scalar multiplications. Each nonzero scalar is invertible, zero is regular, and the idempotents are 0 and 1, which are closed under multiplication. An ordering of the three elements has product zero. This gives a negative answer to Problem 15.5. The TrureTuring contributors give a Lean refutation using a five-element witness at the fixed revision cited below.",
+    "revision": "3e753b33b7a2384873a34fbd57e8d86673a3a63f",
+    "sha256": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274"
+  },
+  "source_digest": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274",
+  "sources": {
+    "README.md": {
+      "sha256": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\n\n/-- An orthodox semigroup is regular and its idempotents are closed under multiplication. -/\ndef AraujoProblem15_5.Orthodox (S : Type) [Semigroup S] : Prop :=\n  (∀ x : S, ∃ y : S, x * y * x = x) ∧\n    ∀ e f : S, e * e = e → f * f = f → (e * f) * (e * f) = e * f\n\n/-- A complete mapping and its associated product map are both bijections. -/\ndef AraujoProblem15_5.CompleteMapping {S : Type} [Semigroup S] (α : S → S) : Prop :=\n  Function.Bijective α ∧ Function.Bijective (fun x => x * α x)\n\n/-- A nonempty list contains every element once and has idempotent product. -/\ndef AraujoProblem15_5.IdempotentOrdering (S : Type) [Semigroup S] : Prop :=\n  ∃ (c : S) (l : List S), (c :: l).Nodup ∧ (∀ x : S, x ∈ c :: l) ∧\n    (l.foldl (· * ·) c) * (l.foldl (· * ·) c) = l.foldl (· * ·) c\n\n/-- Araújo et al., Complete Mappings of Semigroups, Problem 15.5 on p. 60. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [Semigroup S], AraujoProblem15_5.Orthodox S →\n    AraujoProblem15_5.IdempotentOrdering S →\n    ∃ α : S → S, AraujoProblem15_5.CompleteMapping α\n",
+    "state": "preparing",
+    "target_digest": "6ca03ebc34b5e4d6c6f4faf07c089f7a69f1630f3e88330d965be122b92a42f8"
+  },
+  "target_id": "proposition"
+}
