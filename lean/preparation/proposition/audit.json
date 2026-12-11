@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An absorbing zero meets this condition with y equal to zero. In a singleton semigroup the sole element is its own witness.",
+      "clause": "regularity",
+      "conclusion": "The regularity predicate asks for the equality x*y*x=x for all x through a suitable choice of y.",
+      "definitions": "Section 2 defines regularity elementwise by aba=a. Renaming a and b gives the manuscript formula xyx=x.",
+      "dependencies": "The carrier and multiplication come from the shared Semigroup instance. Associativity identifies the parenthesis conventions for xyx.",
+      "hypotheses": "Regularity is the first conjunct of the orthodox hypothesis on a carrier with associative multiplication.",
+      "nonvacuity": "The singleton multiplication supplies a concrete witness to regularity, and the source monoid at d=1 and q=3 is regular as well.",
+      "quantifiers": "Each element x has a witness y of the same carrier. The witness may depend on x.",
+      "scope_and_credit": "The regularity condition comes from §2 on page 6 and enters Problem 15.5 through the orthodox definition in §14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure condition includes e=f and products with an absorbing zero whenever the carrier has one.",
+      "clause": "idempotent-closure",
+      "conclusion": "The required equality for e*f puts the product in the same set of idempotents, with the factor order preserved.",
+      "definitions": "Section 14 calls a regular E-semigroup orthodox. The displayed Lean predicate spells out the multiplication closure of E(S).",
+      "dependencies": "Multiplication and associativity come from the Semigroup instance, and the equalities express idempotence on that carrier.",
+      "hypotheses": "The two premises e*e=e and f*f=f restrict the closure check to idempotent inputs. Regularity is the other orthodox conjunct.",
+      "nonvacuity": "A nonempty regular semigroup has an idempotent because xyx=x gives (xy)(xy)=xy. A singleton semigroup also realizes the closure condition.",
+      "quantifiers": "The closure conjunct ranges over every ordered pair e,f in the given carrier and assumes idempotence for each.",
+      "scope_and_credit": "The authors give the definition of E-semigroup and orthodox semigroup in §14 on page 59.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail may be empty, giving n=1, while the mandatory head gives n≥1 and makes the product meaningful in a semigroup.",
+      "clause": "exhaustive-ordering",
+      "conclusion": "The selected finite list enumerates S exactly once and supplies all factors of the product in their listed order.",
+      "definitions": "The head c and tail l represent the ordered sequence. Nodup enforces at most one occurrence and membership enforces at least one.",
+      "dependencies": "The witness uses Lean List, list membership and List.Nodup. The finite exhaustive list supplies finiteness of S.",
+      "hypotheses": "The existential list hypothesis is imposed on the same orthodox S as the universal target. The list also supplies the separate product equality.",
+      "nonvacuity": "A singleton carrier has its one-entry ordering. Every finite nonempty carrier admits a duplicate-free exhaustive list as a set-theoretic enumeration.",
+      "quantifiers": "The hypothesis requires the existence of one ordering. Membership then ranges over every element of the carrier.",
+      "scope_and_credit": "Problem 15.5 on page 60 requires an ordering of all elements. The manuscript expands the meaning of ordering into exact-once occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty tail the fold is the head. An absorbing zero in the full list gives zero product, which satisfies p*p=p.",
+      "clause": "idempotent-product",
+      "conclusion": "The value of the ordered product is an idempotent of S, as required in the premise of the question.",
+      "definitions": "The fold starts at c and multiplies by successive entries of l on the right. The equality is p*p=p for that ordered product.",
+      "dependencies": "Associativity of the given multiplication makes the left fold a faithful interpretation of the unparenthesized product.",
+      "hypotheses": "The head, tail, duplicate-free property and exhaustive membership come from the same IdempotentOrdering witness.",
+      "nonvacuity": "The singleton ordering has idempotent product. The three scalar multiplications in the written counterexample have product zero.",
+      "quantifiers": "This equality is imposed on the product of the same existential list whose entries exhaust S without duplicates.",
+      "scope_and_credit": "The condition is on page 60. The zero remark after Theorem 14.3 on page 59 is consistent with permitting a zero product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton carrier the identity and its product map are both bijections. The definition also applies to semigroups with zero.",
+      "clause": "complete-mapping",
+      "conclusion": "The same α must meet both bijectivity conditions, and the product map multiplies x on the left of α(x).",
+      "definitions": "The abstract defines α and the associated product map as bijections. Its right-action notation xα denotes the image α(x).",
+      "dependencies": "Function.Bijective provides injectivity and surjectivity. The product map uses the multiplication of the quantified Semigroup instance.",
+      "hypotheses": "The existence of the mapping is conditioned on both orthodoxy and an idempotent-product ordering of the carrier.",
+      "nonvacuity": "The identity on the one-element semigroup witnesses existence there. The cited full linear monoid shows that existence depends on the semigroup.",
+      "quantifiers": "The target seeks one self-map α of S. Each bijectivity condition is on a map from the full carrier S to itself.",
+      "scope_and_credit": "The abstract on page 1 gives the definition. Problem 15.5 on page 60 asks for existence of a mapping with that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The head of the ordering excludes empty carriers, while associative multiplication allows both singleton examples and semigroups with absorbing zero.",
+      "clause": "universal-implication",
+      "conclusion": "An affirmative answer is existence of a complete mapping for every qualifying semigroup. The upstream statement result has the negation of this implication.",
+      "definitions": "Orthodox, IdempotentOrdering and CompleteMapping have the mathematical meanings in the manuscript and the cited definitions.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Pi and defines its predicates in the same file. Theorem 14.3 supplies the motivation for the converse question.",
+      "hypotheses": "The question assumes regularity, closure of idempotents and a full ordering with idempotent product. The ordering supplies finiteness and nonemptiness.",
+      "nonvacuity": "The one-element semigroup satisfies both premises. The theorem on page 37 also supplies a qualifying three-element monoid where the conclusion fails.",
+      "quantifiers": "The universal carrier and its semigroup structure precede the two premises. The existential mapping may depend on the semigroup.",
+      "scope_and_credit": "Araújo, Bentz, Cameron, Hendrey, and Kinyon pose the question in Problem 15.5. Their Theorem 8.2 yields the written counterexample with zero, and TrureTuring certifies a separate five-element example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "078e3b386e75fe1c77951960d112bf80e63b4020697ef218a4d670668087821f",
+  "repository": "lean4human/L4H-20261210-083751-7022-araujo-15-5-orthodox-semigroup-complete-mapping",
+  "reviewer_operation": "site-review-dOwwyyCe_SsFJMqn3DMbN5Vc0-ZRRB74mVNI0JB9cvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and both decoded publication translations carry all of the content of Problem 15.5. The exhaustive finite ordering, regularity, closure of idempotents, and idempotence of the ordered product are the premises in the frozen Lean definitions. The universal implication seeks a self-map with both bijections. The definitions agree with the abstract and §§2 and 14, and the registration credits the separate written and formal refutations of this same claim.",
+  "source_digest": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274",
+  "target_id": "proposition"
+}

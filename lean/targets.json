@@ -24,6 +24,30 @@
           "value": "这个问题考察，定理 14.3 中的幂等积条件能否把 Hall–Paige 刻画从有限群推广到正统半群。"
         }
       },
+      "review": {
+        "boundary_cases": "The head makes the list nonempty. With no tail the product is its only term. An absorbing zero may occur and its product is idempotent. No identity is needed to form the fold.",
+        "correspondence": {
+          "conclusion": "The existential α is a self-map of the same carrier with both α and x ↦ x·α(x) bijective.",
+          "correspondence": "Associativity identifies the printed ordered product with the fold. The exhaustive list supplies finite nonempty support and represents precisely the ordering in the question.",
+          "definitions": "Regularity is in §2 on page 6, orthodoxy in §14 on page 59, and the two bijections of a complete mapping in the abstract on page 1.",
+          "hypotheses": "The list c :: l is nonempty and enumerates the carrier exactly once. Its left fold is idempotent. Orthodox combines elementwise regularity with multiplicative closure of idempotents.",
+          "reviewer": "site-review-dOwwyyCe_SsFJMqn3DMbN5Vc0-ZRRB74mVNI0JB9cvY",
+          "scope": "The question is the converse direction described after Theorem 14.3. The authors’ Theorem 8.2(a),(c) implies a counterexample with zero, and the registered TrureTuring result refutes the same universal claim.",
+          "source_statement": "Problem 15.5, §15, printed page 60 of arXiv:2608.25092v1 asks whether an orthodox semigroup with an idempotent product in some ordering of all its elements must have a complete mapping."
+        },
+        "dependencies": "The target uses Mathlib.Data.Fintype.Pi, the Semigroup instance, lists and Function.Bijective. The separate proof candidate imports the fixed TrureTuring certificate whose claim unfolds to the target.",
+        "domains": "The quantification ranges over semigroup structures on carriers S : Type. All elements, list entries, products and map values are in S. Any finite semigroup can be represented on a finite carrier in Type by transporting multiplication along an enumeration.",
+        "evidence": {
+          "audit_sha256": "8c22322ed8553a94c1b7e3114133562212062809ef6d29be2c0de6f60b4f0037",
+          "owner_pull_request": 1,
+          "proposal_sha256": "078e3b386e75fe1c77951960d112bf80e63b4020697ef218a4d670668087821f"
+        },
+        "nonvacuity": "The singleton semigroup realizes both premises and admits the identity as a complete mapping. The three-element endomorphism monoid from Theorem 8.2 realizes both premises and fails the conclusion.",
+        "preparer": "site-publication-3e753b33b7a2384873a34fbd57e8d86673a3a63f",
+        "reviewer": "site-review-dOwwyyCe_SsFJMqn3DMbN5Vc0-ZRRB74mVNI0JB9cvY",
+        "source_sha256": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274",
+        "target_digest": "6ca03ebc34b5e4d6c6f4faf07c089f7a69f1630f3e88330d965be122b92a42f8"
+      },
       "source": {
         "authors": [
           "João Araújo",
@@ -38,7 +62,7 @@
         "revision": "3e753b33b7a2384873a34fbd57e8d86673a3a63f",
         "sha256": "a9a51cd2b8530106a02702e9f76ff00c9893df78fbe408493edaf8602668a274"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ca03ebc34b5e4d6c6f4faf07c089f7a69f1630f3e88330d965be122b92a42f8"
     }
   }
